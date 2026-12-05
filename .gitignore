@@ -1,0 +1,16 @@
+# Raw / processed data are downloaded by scripts/download_data.py
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# Large intermediate results
+results/dispatch/
+results/log_*.txt
+# Python
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.streamlit/secrets.toml
+.DS_Store

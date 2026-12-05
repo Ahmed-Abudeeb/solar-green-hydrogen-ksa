@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h2opt"
+version = "0.1.0"
+description = "Solar-powered green hydrogen in Saudi Arabia: PV forecasting + MILP electrolyser scheduling + LCOH"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,19 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+requests>=2.31
+matplotlib>=3.8
+# Forecasting
+scikit-learn>=1.4
+lightgbm>=4.3
+torch>=2.2            # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Optimisation
+pyomo>=6.7
+highspy>=1.7          # HiGHS MILP solver (open source, MIT)
+# App / notebooks / tests
+streamlit>=1.35
+altair>=5
+jupyter
+nbconvert
+pytest
