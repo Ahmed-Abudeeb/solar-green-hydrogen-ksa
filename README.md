@@ -1,5 +1,9 @@
 # Solar-powered green hydrogen in Saudi Arabia: day-ahead forecasting + MILP scheduling
 
+[![tests](https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliver a constant
 10 t/day of hydrogen at minimum cost. The project does three things:
 
@@ -207,6 +211,8 @@ All values live in [`src/h2opt/config.py`](src/h2opt/config.py). 2023 USD, 1 USD
 
 ## Quick start
 
+Requires Python 3.10 or newer (developed on 3.13).
+
 ```bash
 pip install -r requirements.txt      # CPU torch: --extra-index-url https://download.pytorch.org/whl/cpu
 pip install -e .                     # installs the h2opt package from src/
@@ -222,8 +228,11 @@ streamlit run app/streamlit_app.py
 pytest -q                            # 9 tests: electrolyser curve, MILP balances/ramps/banking, CRF
 ```
 
-The forecasts and result tables are committed (about 1 MB), so the app, notebooks and figures work
-right after `pip install` without re-running the pipeline.
+The forecasts and result tables are committed (about 1 MB), so the app works right after
+`pip install` without re-running the pipeline. The notebooks also need the hourly PVGIS data; they
+download it automatically on first run (internet access to `re.jrc.ec.europa.eu`). The dispatch
+figure (`make_figures.py dispatch`) needs `run_scheduling.py` to have been run first, because the
+hourly dispatch files are not committed.
 
 ## Repository layout
 
