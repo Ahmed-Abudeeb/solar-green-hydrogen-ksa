@@ -1,4 +1,4 @@
-"""PEM electrolyzer part-load efficiency, derived from a polarisation curve.
+"""PEM electrolyzer part-load efficiency, derived from a polarization curve.
 
 Why not a constant efficiency? Two effects pull in opposite directions:
   * Stack: cell voltage rises with current density (activation + ohmic
@@ -6,7 +6,7 @@ Why not a constant efficiency? Two effects pull in opposite directions:
   * Balance of plant: pumps, controls, rectifier standby draw a roughly fixed
     load, so the *system* becomes LESS efficient near minimum load.
 The result is a concave H2-vs-power curve with a peak system efficiency at
-~25-40 % load. A schedule optimiser that ignores this will mis-value part-load
+~25-40 % load. A schedule optimizer that ignores this will mis-value part-load
 operation -- which is exactly what a solar-following electrolyzer does.
 
 Cell model (per cell, T = 70 C, 30 bar cathode):
@@ -50,7 +50,7 @@ def system_curve(el: Electrolyzer, n: int = 200):
     v = cell_voltage(j)
     p_stack = v * j                          # W/cm2, proportional to stack power
     p_stack_rated = cell_voltage(np.array([el.j_rated]))[0] * el.j_rated
-    # System power, normalised so that rated system power = 1
+    # System power, normalized so that rated system power = 1
     p_sys_rated = p_stack_rated * (1 + el.bop_prop_frac) / (1 - el.bop_fixed_frac)
     p_sys = (p_stack * (1 + el.bop_prop_frac) + el.bop_fixed_frac * p_sys_rated) / p_sys_rated
     # kg/h per W of stack ... -> per MW rated system

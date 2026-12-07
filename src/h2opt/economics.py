@@ -1,4 +1,4 @@
-"""Levelised cost of hydrogen (LCOH) and KPIs from a simulated operating year.
+"""Levelized cost of hydrogen (LCOH) and KPIs from a simulated operating year.
 
 LCOH = [ sum_i CRF_i * CAPEX_i + fixed O&M + variable costs ] / H2 delivered
 
@@ -19,10 +19,10 @@ def crf(r: float, n: int) -> float:
 
 
 def annual_kpis(hourly: pd.DataFrame, plant: Plant, A: Assumptions, n_days: int | None = None) -> dict:
-    """Compute LCOH breakdown ($/kg) and operating KPIs from the realised (RT) hourly results."""
+    """Compute LCOH breakdown ($/kg) and operating KPIs from the realized (RT) hourly results."""
     el, pv, bat, tank, grid, fin = A.el, A.pv, A.bat, A.tank, A.grid, A.fin
     n_days = n_days or len(hourly) // 24
-    scale = 365.0 / n_days                     # annualise if a partial year was simulated
+    scale = 365.0 / n_days                     # annualize if a partial year was simulated
     r = fin.wacc
     tariff, mult = grid.tariff_per_MWh, grid.imbalance_mult
 

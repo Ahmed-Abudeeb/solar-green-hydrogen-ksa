@@ -1,6 +1,6 @@
 """Central configuration: sites, paths and ALL techno-economic assumptions.
 
-Every number used in the optimisation or the LCOH calculation lives here so
+Every number used in the optimization or the LCOH calculation lives here so
 that it can be audited, cited and changed in one place. Sources are given next
 to each value; see also the "Assumptions" table in the README.
 
@@ -110,7 +110,7 @@ class Battery:
 class H2Tank:
     """Compressed-gas storage (~200 bar, steel pressure vessels)."""
     capex_per_kg: float = 500.0     # $/kg H2 capacity, incl. compressor share
-    #   (DOE HFTO targets/HDSAM: 400-700 $/kg for pressurised steel; IEA Future of Hydrogen 2019)
+    #   (DOE HFTO targets/HDSAM: 400-700 $/kg for pressurized steel; IEA Future of Hydrogen 2019)
     fixed_om_frac: float = 0.02
     min_level: float = 0.10         # cushion gas, fraction of capacity
     lifetime_yr: int = 25
@@ -137,7 +137,7 @@ class Finance:
 
 @dataclass
 class Demand:
-    h2_t_per_day: float = 10.0      # constant offtake (e.g. an ammonia or refinery user), tonnes/day
+    h2_t_per_day: float = 10.0      # constant offtake (e.g. an ammonia or refinery user), metric tons/day
     unserved_penalty_per_kg: float = 20.0   # $/kg, very high -> demand is effectively hard
 
 

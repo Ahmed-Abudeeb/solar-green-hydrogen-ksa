@@ -91,7 +91,7 @@ def build_day_model(plant: Plant, A: Assumptions) -> pyo.ConcreteModel:
     # ---- variables ----
     m.u = pyo.Var(m.T, domain=pyo.Binary)
     m.s = pyo.Var(m.T, domain=pyo.Binary)
-    m.y = pyo.Var(m.T, bounds=(0, 1))   # continuous: integral at optimum since u, s are binary and y is penalised
+    m.y = pyo.Var(m.T, bounds=(0, 1))   # continuous: integral at optimum since u, s are binary and y is penalized
     m.p = pyo.Var(m.T, bounds=(0, P_el))
     m.h = pyo.Var(m.T, bounds=(0, None))
     m.pv = pyo.Var(m.T, bounds=(0, None))
@@ -185,7 +185,7 @@ class DaySolver:
         self.opt.config.mip_gap = self.mip_gap
         self.opt.config.time_limit = self.time_limit
         self.opt.config.load_solution = True
-        self.opt.highs_options = {"threads": 1}   # we parallelise over scenarios instead
+        self.opt.highs_options = {"threads": 1}   # we parallelize over scenarios instead
 
     def _solve(self):
         try:

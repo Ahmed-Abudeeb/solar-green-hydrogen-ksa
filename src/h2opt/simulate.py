@@ -17,8 +17,8 @@ def simulate_year(actual_pu: pd.DataFrame, forecast_pu: pd.DataFrame | None, pla
     """Simulate day by day.
 
     actual_pu, forecast_pu : (days x 24) PV in MW per MWp (= kW/kWp).
-    forecast_pu = None      -> perfect foresight (DA plan = realised dispatch).
-    Returns (realised hourly results, day-ahead plan hourly results).
+    forecast_pu = None      -> perfect foresight (DA plan = realized dispatch).
+    Returns (realized hourly results, day-ahead plan hourly results).
     """
     S = DaySolver(plant, A)
     st = S.initial_state()

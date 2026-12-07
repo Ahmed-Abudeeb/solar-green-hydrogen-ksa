@@ -45,7 +45,7 @@ def download_pvgis(site: Site, start: int = YEARS[0], end: int = YEARS[1],
 
 def _parse(payload: dict) -> pd.DataFrame:
     df = pd.DataFrame(payload["outputs"]["hourly"])
-    # PVGIS timestamps are UTC, labelled at the middle of the satellite scan
+    # PVGIS timestamps are UTC, labeled at the middle of the satellite scan
     # (e.g. '20230101:0108'). Floor to the hour, then convert to local time.
     t = pd.to_datetime(df["time"], format="%Y%m%d:%H%M", utc=True).dt.floor("h")
     df.index = t.dt.tz_convert(LOCAL_TZ)

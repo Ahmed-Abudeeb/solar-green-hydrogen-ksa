@@ -17,7 +17,7 @@ from h2opt.simulate import run_kpis_parallel
 PV_GRID = [80, 100, 120, 150, 180]
 EL_GRID = [35, 45, 55, 70]
 BAT_GRID = [0, 20, 40, 80, 160]          # MWh, 4-hour systems (MW = MWh/4)
-TANK_GRID = [2, 4, 8, 16, 24]            # tonnes H2
+TANK_GRID = [2, 4, 8, 16, 24]            # metric tons H2
 
 PLAN = {  # site -> regime -> studies
     "riyadh": {"grid_backed": ["pv_el", "storage"], "low_carbon": ["pv_el", "storage"]},

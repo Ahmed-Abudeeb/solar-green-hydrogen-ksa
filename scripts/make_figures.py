@@ -62,7 +62,7 @@ def fig_electrolyzer():
     axs[0].axhline(1.48, color=INK2, lw=1, ls="--")
     axs[0].text(0.05, 1.50, "thermoneutral 1.48 V", color=INK2, fontsize=8)
     axs[0].set_xlabel("Current density (A/cm²)"); axs[0].set_ylabel("Cell voltage (V)")
-    axs[0].set_title("PEM polarisation curve (70 °C)", loc="left")
+    axs[0].set_title("PEM polarization curve (70 °C)", loc="left")
     m = load >= el.min_load
     axs[1].plot(100 * load[m], sec[m], color=C[0], label="System (stack + BoP)")
     ll = np.linspace(el.min_load, 1, 100)
@@ -115,9 +115,9 @@ def fig_forecast_metrics():
 
 
 def fig_dispatch():
-    real = pd.read_parquet(RESULTS / "dispatch" / "riyadh_grid_backed_optimised_lightgbm_realised.parquet")
-    plan = pd.read_parquet(RESULTS / "dispatch" / "riyadh_grid_backed_optimised_lightgbm_plan.parquet")
-    des = pd.read_csv(TABLES / "designs.csv").query("site=='riyadh' and regime=='grid_backed' and design=='optimised'").iloc[0]
+    real = pd.read_parquet(RESULTS / "dispatch" / "riyadh_grid_backed_optimized_lightgbm_realized.parquet")
+    plan = pd.read_parquet(RESULTS / "dispatch" / "riyadh_grid_backed_optimized_lightgbm_plan.parquet")
+    des = pd.read_csv(TABLES / "designs.csv").query("site=='riyadh' and regime=='grid_backed' and design=='optimized'").iloc[0]
     # A week that includes a large PV forecast miss
     daily_miss = (plan["pv_av"] - real["pv_av"]).abs().groupby(real.index.date).sum()
     d0 = pd.Timestamp(daily_miss.idxmax()) - pd.Timedelta(days=3)
@@ -131,10 +131,10 @@ def fig_dispatch():
     ax.plot(p.index, p["pv_av"], color=C[1], lw=1.2, ls="--", label="PV forecast (LightGBM)")
     ax.step(w.index, w["p"], where="mid", color=C[6], lw=1.6, label="Electrolyzer load")
     ax.set_ylabel("Power (MW)")
-    ax.set_title(f"Riyadh, optimised plant ({des.pv_MWp:.0f} MWp / {des.el_MW:.0f} MW): one week of realised dispatch, "
+    ax.set_title(f"Riyadh, optimized plant ({des.pv_MWp:.0f} MWp / {des.el_MW:.0f} MW): one week of realized dispatch, "
                  "LightGBM forecast", loc="left")
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.33))
-    axs[1].plot(w.index, w["L"] / 1000, color=C[0], label="Realised")
+    axs[1].plot(w.index, w["L"] / 1000, color=C[0], label="Realized")
     axs[1].plot(p.index, p["L"] / 1000, color=C[0], ls=":", lw=1.4, label="Day-ahead plan")
     axs[1].set_ylabel("H₂ tank (t)")
     axs[1].legend(ncol=2, loc="upper right")
@@ -148,7 +148,7 @@ def fig_dispatch():
 
 
 def fig_forecast_value():
-    df = pd.read_csv(TABLES / "scheduling_forecast_comparison.csv").query("design == 'optimised'")
+    df = pd.read_csv(TABLES / "scheduling_forecast_comparison.csv").query("design == 'optimized'")
     models = ["persistence", "smart_persistence", "lstm", "lightgbm"]
     groups = [(s, r) for s in SITES for r in ["grid_backed", "low_carbon"]]
     labels = [f"{SITES[s].name}\n{'grid-backed' if r == 'grid_backed' else 'low-carbon cap'}" for s, r in groups]
@@ -162,14 +162,14 @@ def fig_forecast_value():
             ax.text(b.get_x() + b.get_width() / 2, val + 0.003, f"{val:.2f}", ha="center", fontsize=7, color=INK)
     ax.set_xticks(range(len(groups)), labels)
     ax.set_ylabel("LCOH increase vs perfect\nforesight ($/kg H₂)")
-    ax.set_title("Cost of day-ahead forecast error (optimised design per site & regime)", loc="left")
+    ax.set_title("Cost of day-ahead forecast error (optimized design per site & regime)", loc="left")
     ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     save(fig, "06_forecast_value")
 
 
 def fig_lcoh_breakdown():
     df = pd.read_csv(TABLES / "scheduling_forecast_comparison.csv")
-    df = df[(df.design == "optimised") & df.forecast.isin(["perfect", "lightgbm"])]
+    df = df[(df.design == "optimized") & df.forecast.isin(["perfect", "lightgbm"])]
     comps = [c for c in df.columns if c.startswith("LCOH ") and c.endswith("($/kg)") and c not in
              ("LCOH ($/kg)", "LCOH penalty vs perfect ($/kg)")]
     df = df.assign(label=df.apply(lambda r: f"{SITES[r.site].name} | {'grid-backed' if r.regime == 'grid_backed' else 'low-carbon'} "
@@ -186,7 +186,7 @@ def fig_lcoh_breakdown():
     for y, tot in enumerate(left):
         ax.text(tot + 0.05, y, f"{tot:.2f}", va="center", fontsize=8.5, color=INK, fontweight="bold")
     ax.set_xlabel("LCOH ($/kg H₂)")
-    ax.set_title("LCOH breakdown, optimised designs (battery 40 MWh, tank 8 t)", loc="left")
+    ax.set_title("LCOH breakdown, optimized designs (battery 40 MWh, tank 8 t)", loc="left")
     ax.legend(ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.45, -0.15))
     ax.grid(axis="y", visible=False)
     save(fig, "07_lcoh_breakdown")
@@ -216,7 +216,7 @@ def _heat(ax, piv, title, fmt="{:.2f}", mark_min=True, mask=None):
 
 def fig_sensitivity():
     df = pd.read_csv(TABLES / "sensitivity.csv")
-    # same feasibility rule as run_scheduling.optimised_designs()
+    # same feasibility rule as run_scheduling.optimized_designs()
     df["noncompliant"] = (df["Unmet demand (%)"] > 0.5) | (
         (df.regime == "low_carbon") & (df["Carbon intensity (kgCO2/kgH2)"] > 3.38 + 1e-3))
     # PV x electrolyzer

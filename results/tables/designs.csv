@@ -1,7 +1,7 @@
 site,regime,design,pv_MWp,el_MW,bat_MW,bat_MWh,tank_t
-riyadh,grid_backed,optimised,80.0,35.0,10.0,40.0,8.0
+riyadh,grid_backed,optimized,80.0,35.0,10.0,40.0,8.0
 riyadh,grid_backed,reference,120.0,50.0,10.0,40.0,8.0
-riyadh,low_carbon,optimised,120.0,55.0,10.0,40.0,8.0
-neom,grid_backed,optimised,80.0,35.0,10.0,40.0,8.0
+riyadh,low_carbon,optimized,120.0,55.0,10.0,40.0,8.0
+neom,grid_backed,optimized,80.0,35.0,10.0,40.0,8.0
 neom,grid_backed,reference,120.0,50.0,10.0,40.0,8.0
-neom,low_carbon,optimised,120.0,45.0,10.0,40.0,8.0
+neom,low_carbon,optimized,120.0,45.0,10.0,40.0,8.0

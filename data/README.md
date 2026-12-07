@@ -6,7 +6,7 @@ Nothing in this folder is committed. Recreate it with
 python scripts/download_data.py
 ```
 
-| What | Source | Licence |
+| What | Source | License |
 |---|---|---|
 | Hourly PV output (1 kWp, single-axis N-S tracker, 14 % losses), plane-of-array irradiance (beam/diffuse/reflected), sun elevation, 2-m temperature, 10-m wind, 2016-2023 | EU JRC **PVGIS v5.3** `seriescalc` API, radiation DB **PVGIS-SARAH3** (satellite), meteo DB ERA5 | free, attribution to EC JRC |
 

@@ -12,7 +12,7 @@ A PV-electrolyzer-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
 2. **Schedules** a PEM electrolyzer (non-linear efficiency curve, minimum load, standby, ramp limits,
    cold starts), a battery, an H₂ tank and grid backup with a **two-stage mixed-integer linear
    program** (Pyomo + HiGHS), solved for every day of the 2023 test year.
-3. **Measures** what forecast error costs in levelised cost of hydrogen (LCOH) terms, and how PV,
+3. **Measures** what forecast error costs in levelized cost of hydrogen (LCOH) terms, and how PV,
    electrolyzer and storage sizes and a carbon-intensity cap move the LCOH.
 
 **At a glance**
@@ -87,8 +87,8 @@ orange), then real sunshine (black) differs. The electrolyzer (violet) runs on s
   for itself with a grid backup (Riyadh: 5.43 $/kg with no battery vs 5.73 with 40 MWh). It only
   becomes necessary under the carbon cap at fixed PV/PEM size, and even then resizing PV and the
   electrolyzer is cheaper.
-* The modelled system is more efficient at part load (53.7 kWh/kg at 30–50 % load vs 56 at rated).
-  Even so, the optimised plants reach a 42–66 % electrolyzer capacity factor and almost never
+* The modeled system is more efficient at part load (53.7 kWh/kg at 30–50 % load vs 56 at rated).
+  Even so, the optimized plants reach a 42–66 % electrolyzer capacity factor and almost never
   cold-start (1 per year): hot standby is cheaper than restart degradation.
 
 ### Figures
@@ -96,11 +96,11 @@ orange), then real sunshine (black) differs. The electrolyzer (violet) runs on s
 | | |
 |---|---|
 | ![](results/figures/01_solar_resource.png) | ![](results/figures/02_electrolyzer_curve.png) |
-| **Solar resource:** average monthly PV yield 2016–2023; the band spans the best and worst year. NEOM produces more, especially in spring. | **Electrolyzer model:** cell voltage vs current (left) and energy per kg of H₂ across the load range with the 3 segment approximation used in the optimiser (right). |
+| **Solar resource:** average monthly PV yield 2016–2023; the band spans the best and worst year. NEOM produces more, especially in spring. | **Electrolyzer model:** cell voltage vs current (left) and energy per kg of H₂ across the load range with the 3 segment approximation used in the optimizer (right). |
 | ![](results/figures/03_forecast_examples.png) | ![](results/figures/04_forecast_rmse.png) |
 | **Forecast examples:** the week with the largest persistence error at each site. The ML models follow the expected shape but cannot predict sudden dust or cloud dips. | **Forecast accuracy:** error of each model at each site on the 2023 test year. |
 | ![](results/figures/06_forecast_value.png) | ![](results/figures/07_lcoh_breakdown.png) |
-| **Cost of forecast error:** how much each forecast adds to the hydrogen cost. | **Cost breakdown:** where each dollar per kg goes, for the optimised designs. |
+| **Cost of forecast error:** how much each forecast adds to the hydrogen cost. | **Cost breakdown:** where each dollar per kg goes, for the optimized designs. |
 
 ![PV x electrolyzer sensitivity](results/figures/08_sensitivity_pv_el.png)
 *Hydrogen cost for every PV and electrolyzer size. The orange box is the cheapest design that meets
@@ -184,7 +184,7 @@ budget) carries over between days.
    1/1.5×.
 
 Terminal constraints stop the model from emptying storage at midnight. A terminal credit for
-ending the day warm removes the 24-h horizon's myopic "shut down every night" artefact
+ending the day warm removes the 24-h horizon's myopic "shut down every night" artifact
 (365 → 1 cold start per year). The model is built once and re-solved through a persistent HiGHS
 interface (about 0.25 s per solve). The 160 full-year simulations (2 × 365 MILPs each) run on 4
 cores.
@@ -220,7 +220,7 @@ All values live in [`src/h2opt/config.py`](src/h2opt/config.py). 2023 USD, 1 USD
 | Stack replacement | 35 % of CAPEX per 70,000 h | IRENA 2020; IEA 2019 (50–80 kh) |
 | Min load / standby / ramp | 10 % / 1 % / 50 %/h | IRENA 2020 (PEM 0–10 % min load); standby and ramp are plant-level assumptions |
 | Cold start cost | 15 $/MW | assumption (degradation proxy) |
-| Polarisation curve | E_rev 1.23 V, b 0.030 V, j0 1e-6 A/cm², R 0.12 Ω·cm², 70 °C | fitted to 1.8–2.2 V @ 2 A/cm² (Carmo et al. 2013, *IJHE* 38:4901; IRENA 2020) |
+| Polarization curve | E_rev 1.23 V, b 0.030 V, j0 1e-6 A/cm², R 0.12 Ω·cm², 70 °C | fitted to 1.8–2.2 V @ 2 A/cm² (Carmo et al. 2013, *IJHE* 38:4901; IRENA 2020) |
 | BoP load | 3 % fixed + 5 % proportional | assumption, consistent with a 50–60 kWh/kg system SEC (IRENA 2020) |
 | Compression | 2 kWh/kg (30 → 200 bar) | DOE HDSAM range 1.5–2.5 kWh/kg |
 | Battery (LFP, 4 h) | 250 $/kWh + 150 $/kW, 2.5 %/yr, 90 % RTE, 15 yr | NREL ATB 2024 utility-scale battery (moderate) |
@@ -280,7 +280,7 @@ hourly dispatch files are not committed.
 │   ├── config.py                  all assumptions (dataclasses)
 │   ├── data.py                    PVGIS download + parsing
 │   ├── forecast.py                features, persistence, LightGBM, LSTM, metrics
-│   ├── electrolyzer.py            polarisation curve → system efficiency → piecewise-linear chords
+│   ├── electrolyzer.py            polarization curve → system efficiency → piecewise-linear chords
 │   ├── milp.py                    Pyomo day model + persistent HiGHS two-stage solver
 │   ├── simulate.py                rolling year simulation, parallel runner
 │   └── economics.py               CRF, LCOH breakdown, KPIs
@@ -294,7 +294,7 @@ hourly dispatch files are not committed.
   ECMWF/GFS irradiance forecasts is the obvious next step and would widen the gap to persistence.
 * **The real-time stage knows the whole day's actual PV** once it starts (no intraday forecast
   error), so the forecast penalties are a lower bound.
-* **One test year** (2023) and **one weather realisation** for sizing. Inter-annual variability
+* **One test year** (2023) and **one weather realization** for sizing. Inter-annual variability
   is not propagated.
 * **Perfect-foresight sizing.** The grid-backed optimum sits at the smallest PV/PEM corner of the
   grid. With grid power this cheap, an even smaller (more grid-heavy) plant would be cheaper still,
@@ -311,10 +311,10 @@ hourly dispatch files are not committed.
 |---|---|
 | PV | Photovoltaic (solar panels). MWp = peak megawatts of panels |
 | PEM | Proton exchange membrane electrolyzer, which splits water into H₂ using electricity |
-| LCOH | Levelised cost of hydrogen: all lifetime costs divided by all hydrogen produced, in $/kg |
+| LCOH | Levelized cost of hydrogen: all lifetime costs divided by all hydrogen produced, in $/kg |
 | CI | Carbon intensity: kg of CO₂ emitted per kg of H₂ (here from grid electricity only) |
 | SMR | Steam methane reforming, the usual way of making hydrogen from natural gas |
-| MILP | Mixed integer linear program: an optimisation with on/off decisions and linear equations |
+| MILP | Mixed integer linear program: an optimization with on/off decisions and linear equations |
 | Day ahead / real time | The plan made the evening before with a forecast, and the adjustment made on the day |
 | Imbalance energy | Grid power bought or left unused because real sunshine differed from the forecast |
 | Persistence | Baseline forecast: tomorrow will look like today |

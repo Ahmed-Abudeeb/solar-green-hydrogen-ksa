@@ -88,7 +88,7 @@ with tab2:
     A0 = default_assumptions()
     st.subheader("Re-price the simulated designs")
     st.caption("Each design below was simulated for a full year (perfect foresight). Changing costs here re-prices "
-               "the stored energy flows instantly; the dispatch itself is not re-optimised (a good approximation "
+               "the stored energy flows instantly; the dispatch itself is not re-optimized (a good approximation "
                "because capex barely affects hourly dispatch).")
     c = st.columns(5)
     pv_cx = c[0].slider("PV capex ($/kW)", 300, 1000, int(A0.pv.capex_per_kW), 25)
@@ -148,7 +148,7 @@ with tab2:
 with tab3:
     st.subheader("Solve the two-stage MILP live")
     st.caption("Day-ahead commitment with the chosen forecast, real-time re-dispatch with actual PV. "
-               "Costs are annualised from the simulated window.")
+               "Costs are annualized from the simulated window.")
     c = st.columns(4)
     pv = c[0].number_input("PV (MWp)", 20.0, 400.0, 120.0, 10.0)
     el = c[1].number_input("Electrolyzer (MW)", 10.0, 200.0, 50.0, 5.0)
@@ -165,7 +165,7 @@ with tab3:
     ramp = c[1].slider("Ramp limit (%/h)", 10, 100, 50) / 100
     tariff = c[2].slider("Grid tariff ($/MWh) ", 20, 150, 48, 2)
     imb = c[3].slider("Imbalance price multiplier", 1.0, 3.0, 1.5, 0.1)
-    if st.button("Run optimisation", type="primary"):
+    if st.button("Run optimization", type="primary"):
         A = copy.deepcopy(default_assumptions())
         A.el.min_load, A.el.ramp_rate = min_load, ramp
         A.grid.tariff_per_MWh, A.grid.imbalance_mult = tariff, imb
@@ -197,7 +197,7 @@ with tab3:
         pv_line = alt.Chart(df).mark_line(color="#191919", strokeWidth=1).encode(x="time:T", y=alt.Y("pv_av:Q", title="Power (MW)"))
         st.altair_chart((area + load_line + pv_line).properties(height=300, title="Power balance (black = PV available, violet = electrolyzer)"),
                         use_container_width=True)
-        tank_df = pd.DataFrame({"time": real.index, "Realised": real["L"] / 1000, "Day-ahead plan": plan["L"] / 1000}
+        tank_df = pd.DataFrame({"time": real.index, "Realized": real["L"] / 1000, "Day-ahead plan": plan["L"] / 1000}
                                ).melt("time", var_name="series", value_name="t H2")
         st.altair_chart(alt.Chart(tank_df).mark_line(strokeWidth=2).encode(
             x="time:T", y="t H2:Q", strokeDash="series:N", color=alt.value(COLORS[0]),

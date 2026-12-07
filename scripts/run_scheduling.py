@@ -5,7 +5,7 @@ real-time re-dispatch with actual PV, then LCOH. 'perfect' = perfect foresight.
 
 Designs
   * reference : 120 MWp PV / 50 MW PEM / 10 MW-40 MWh battery / 8 t tank (grid-backed only)
-  * optimised : cheapest PV x electrolyzer combination from run_sensitivity.py that meets
+  * optimized : cheapest PV x electrolyzer combination from run_sensitivity.py that meets
                 >= 99.5 % of demand (run that script first).
 
     python scripts/run_sensitivity.py && python scripts/run_scheduling.py
@@ -25,7 +25,7 @@ REGIMES = ["grid_backed", "low_carbon"]
 MAX_UNMET = 0.5   # % of demand
 
 
-def optimised_designs() -> dict:
+def optimized_designs() -> dict:
     sens = pd.read_csv(TABLES / "sensitivity.csv")
     ok = (sens["Unmet demand (%)"] <= MAX_UNMET) & ((sens.regime != "low_carbon") |
                                                     (sens["Carbon intensity (kgCO2/kgH2)"] <= CI_CAP + 1e-3))
@@ -38,13 +38,13 @@ def optimised_designs() -> dict:
 
 
 if __name__ == "__main__":
-    opt = optimised_designs()
+    opt = optimized_designs()
     jobs, meta, designs = [], {}, []
     for site in SITES:
         actual = load_fc(site, "actual")
         for regime in REGIMES:
             A = regime_assumptions(regime)
-            plants = {"optimised": opt[(site, regime)]}
+            plants = {"optimized": opt[(site, regime)]}
             if regime == "grid_backed":
                 plants["reference"] = Plant()
             for dname, plant in plants.items():
@@ -64,7 +64,7 @@ if __name__ == "__main__":
         rows.append({"site": site, "regime": regime, "design": dname, "forecast": fc,
                      "pv_MWp": plant.pv_MWp, "el_MW": plant.el_MW, **annual_kpis(real, plant, A)})
         if site == "riyadh" and fc in ("perfect", "persistence", "lightgbm"):
-            real.to_parquet(out / f"{site}_{regime}_{dname}_{fc}_realised.parquet")
+            real.to_parquet(out / f"{site}_{regime}_{dname}_{fc}_realized.parquet")
             plan.to_parquet(out / f"{site}_{regime}_{dname}_{fc}_plan.parquet")
     df = pd.DataFrame(rows)
     ref = df[df.forecast == "perfect"].set_index(["site", "regime", "design"])["LCOH ($/kg)"]
