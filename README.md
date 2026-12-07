@@ -4,16 +4,16 @@
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliver a constant
+A PV-electrolyzer-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliver a constant
 10 t/day of hydrogen at minimum cost. The project does three things:
 
 1. **Forecasts** next-day PV output from 8 years of real hourly satellite-based data (PVGIS-SARAH3),
    comparing persistence baselines, LightGBM and an LSTM.
-2. **Schedules** a PEM electrolyser (non-linear efficiency curve, minimum load, standby, ramp limits,
+2. **Schedules** a PEM electrolyzer (non-linear efficiency curve, minimum load, standby, ramp limits,
    cold starts), a battery, an H₂ tank and grid backup with a **two-stage mixed-integer linear
    program** (Pyomo + HiGHS), solved for every day of the 2023 test year.
 3. **Measures** what forecast error costs in levelised cost of hydrogen (LCOH) terms, and how PV,
-   electrolyser and storage sizes and a carbon-intensity cap move the LCOH.
+   electrolyzer and storage sizes and a carbon-intensity cap move the LCOH.
 
 **At a glance**
 
@@ -24,7 +24,7 @@ A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
 
 ![Dispatch week](results/figures/05_dispatch_week.png)
 *One week of real operation in Riyadh. The plant plans the day using the LightGBM forecast (dashed
-orange), then real sunshine (black) differs. The electrolyser (violet) runs on solar (yellow) and grid
+orange), then real sunshine (black) differs. The electrolyzer (violet) runs on solar (yellow) and grid
 (blue). The bottom panel shows the extra grid power bought at a 1.5× price when the sun fell short.*
 
 **Contents:** [Key results](#key-results-test-year-2023) ·
@@ -74,7 +74,7 @@ orange), then real sunshine (black) differs. The electrolyser (violet) runs on s
 * **On the cheap Saudi grid, "green" H₂ is not low-carbon.** At 48 $/MWh the cost-optimal
   grid-backed plant buys 28–36 % of its power from the grid. Its intensity of 9–12 kgCO₂/kg is in
   the range of unabated SMR (~9–12). Meeting the EU low-carbon threshold (3.38 kgCO₂/kg) costs
-  **+0.63 $/kg in NEOM and +0.87 $/kg in Riyadh**. The money goes on more PV and electrolyser,
+  **+0.63 $/kg in NEOM and +0.87 $/kg in Riyadh**. The money goes on more PV and electrolyzer,
   not on storage.
 * **Forecast quality is worth about 1–2 % of LCOH.** Imperfect forecasts add 0.04–0.12 $/kg
   compared with knowing tomorrow's sunshine exactly. LightGBM makes that penalty 5–20 % smaller
@@ -86,24 +86,24 @@ orange), then real sunshine (black) differs. The electrolyser (violet) runs on s
   or grid use explodes; above 16 t, the extra capex is not repaid. The 4-h battery does **not** pay
   for itself with a grid backup (Riyadh: 5.43 $/kg with no battery vs 5.73 with 40 MWh). It only
   becomes necessary under the carbon cap at fixed PV/PEM size, and even then resizing PV and the
-  electrolyser is cheaper.
+  electrolyzer is cheaper.
 * The modelled system is more efficient at part load (53.7 kWh/kg at 30–50 % load vs 56 at rated).
-  Even so, the optimised plants reach a 42–66 % electrolyser capacity factor and almost never
+  Even so, the optimised plants reach a 42–66 % electrolyzer capacity factor and almost never
   cold-start (1 per year): hot standby is cheaper than restart degradation.
 
 ### Figures
 
 | | |
 |---|---|
-| ![](results/figures/01_solar_resource.png) | ![](results/figures/02_electrolyser_curve.png) |
-| **Solar resource:** average monthly PV yield 2016–2023; the band spans the best and worst year. NEOM produces more, especially in spring. | **Electrolyser model:** cell voltage vs current (left) and energy per kg of H₂ across the load range with the 3 segment approximation used in the optimiser (right). |
+| ![](results/figures/01_solar_resource.png) | ![](results/figures/02_electrolyzer_curve.png) |
+| **Solar resource:** average monthly PV yield 2016–2023; the band spans the best and worst year. NEOM produces more, especially in spring. | **Electrolyzer model:** cell voltage vs current (left) and energy per kg of H₂ across the load range with the 3 segment approximation used in the optimiser (right). |
 | ![](results/figures/03_forecast_examples.png) | ![](results/figures/04_forecast_rmse.png) |
 | **Forecast examples:** the week with the largest persistence error at each site. The ML models follow the expected shape but cannot predict sudden dust or cloud dips. | **Forecast accuracy:** error of each model at each site on the 2023 test year. |
 | ![](results/figures/06_forecast_value.png) | ![](results/figures/07_lcoh_breakdown.png) |
 | **Cost of forecast error:** how much each forecast adds to the hydrogen cost. | **Cost breakdown:** where each dollar per kg goes, for the optimised designs. |
 
-![PV x electrolyser sensitivity](results/figures/08_sensitivity_pv_el.png)
-*Hydrogen cost for every PV and electrolyser size. The orange box is the cheapest design that meets
+![PV x electrolyzer sensitivity](results/figures/08_sensitivity_pv_el.png)
+*Hydrogen cost for every PV and electrolyzer size. The orange box is the cheapest design that meets
 demand (and, in the low carbon panels, the carbon cap); * marks designs that fail.*
 
 ![Storage sensitivity](results/figures/09_sensitivity_storage.png)
@@ -155,7 +155,7 @@ PVGIS hourly PV (2016-2023)  ──►  Day-ahead forecasters  ──►  Two-st
   in a handful of engineered physical features, and boosted trees are data-efficient on tabular
   inputs. The LSTM would need NWP inputs or far more data to pull ahead.
 
-### 3 · PEM electrolyser model
+### 3 · PEM electrolyzer model
 * **Efficiency from electrochemistry:** `V(j) = E_rev + b·ln(j/j0) + R_ohm·j` (1.91 V at
   2 A/cm²), with Faraday's law for H₂ plus a fixed and a proportional balance-of-plant load. This
   gives 56 kWh/kg at rated load, a best point of 53.7 kWh/kg at 30–50 % load, and 66 kWh/kg at the
@@ -175,7 +175,7 @@ PVGIS hourly PV (2016-2023)  ──►  Day-ahead forecasters  ──►  Two-st
   necessary.
 
 ### 4 · Two-stage MILP (Pyomo + HiGHS)
-Each day of 2023 is solved in two stages. State (tank, battery, electrolyser status, carbon
+Each day of 2023 is solved in two stages. State (tank, battery, electrolyzer status, carbon
 budget) carries over between days.
 1. **Day-ahead (DA)** with the PV *forecast*: decide on/standby/off for each hour and the grid
    purchase plan. 48 binaries, ~300 variables, 0.5 % MIP gap.
@@ -254,7 +254,7 @@ python make_figures.py               # -> results/figures
 cd ..
 streamlit run app/streamlit_app.py
 jupyter notebook notebooks/          # step-by-step walkthrough of the method
-pytest -q                            # 9 tests: electrolyser curve, MILP balances/ramps/banking, CRF
+pytest -q                            # 9 tests: electrolyzer curve, MILP balances/ramps/banking, CRF
 ```
 
 The forecasts and result tables are committed (about 1 MB), so the app works right after
@@ -270,7 +270,7 @@ hourly dispatch files are not committed.
 ├── data/                          raw/ and processed/ are git-ignored; README explains the source
 ├── notebooks/
 │   ├── 01_data_and_forecasting.ipynb
-│   └── 02_electrolyser_milp_and_lcoh.ipynb
+│   └── 02_electrolyzer_milp_and_lcoh.ipynb
 ├── results/
 │   ├── figures/                   all figures in this README
 │   ├── forecasts/                 2023 day-ahead forecasts per site & model (CSV)
@@ -310,7 +310,7 @@ hourly dispatch files are not committed.
 | Term | Meaning |
 |---|---|
 | PV | Photovoltaic (solar panels). MWp = peak megawatts of panels |
-| PEM | Proton exchange membrane electrolyser, which splits water into H₂ using electricity |
+| PEM | Proton exchange membrane electrolyzer, which splits water into H₂ using electricity |
 | LCOH | Levelised cost of hydrogen: all lifetime costs divided by all hydrogen produced, in $/kg |
 | CI | Carbon intensity: kg of CO₂ emitted per kg of H₂ (here from grid electricity only) |
 | SMR | Steam methane reforming, the usual way of making hydrogen from natural gas |
@@ -321,7 +321,7 @@ hourly dispatch files are not committed.
 | NWP | Numerical weather prediction, the physics based weather forecasts from ECMWF or GFS |
 | CAPEX / O&M | Upfront investment / yearly operation and maintenance cost |
 | WACC / CRF | Cost of capital / factor that turns an investment into an equal yearly payment |
-| BoP | Balance of plant: pumps, cooling, power electronics around the electrolyser stack |
+| BoP | Balance of plant: pumps, cooling, power electronics around the electrolyzer stack |
 | RFNBO | EU label for renewable fuels of non biological origin, such as green hydrogen |
 
 ## Author

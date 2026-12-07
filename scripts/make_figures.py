@@ -72,7 +72,7 @@ def fig_electrolyzer():
     axs[1].set_title("Part-load efficiency used in the MILP", loc="left")
     axs[1].legend()
     fig.tight_layout()
-    save(fig, "02_electrolyser_curve")
+    save(fig, "02_electrolyzer_curve")
 
 
 def fig_forecast_examples():
@@ -129,7 +129,7 @@ def fig_dispatch():
                  labels=["PV used", "Battery discharge", "Grid import"], alpha=0.85, lw=0)
     ax.plot(w.index, w["pv_av"], color=INK, lw=1, label="PV available (actual)")
     ax.plot(p.index, p["pv_av"], color=C[1], lw=1.2, ls="--", label="PV forecast (LightGBM)")
-    ax.step(w.index, w["p"], where="mid", color=C[6], lw=1.6, label="Electrolyser load")
+    ax.step(w.index, w["p"], where="mid", color=C[6], lw=1.6, label="Electrolyzer load")
     ax.set_ylabel("Power (MW)")
     ax.set_title(f"Riyadh, optimised plant ({des.pv_MWp:.0f} MWp / {des.el_MW:.0f} MW): one week of realised dispatch, "
                  "LightGBM forecast", loc="left")
@@ -219,7 +219,7 @@ def fig_sensitivity():
     # same feasibility rule as run_scheduling.optimised_designs()
     df["noncompliant"] = (df["Unmet demand (%)"] > 0.5) | (
         (df.regime == "low_carbon") & (df["Carbon intensity (kgCO2/kgH2)"] > 3.38 + 1e-3))
-    # PV x electrolyser
+    # PV x electrolyzer
     combos = [(s, r) for s in ["riyadh", "neom"] for r in ["grid_backed", "low_carbon"]]
     fig, axs = plt.subplots(1, 4, figsize=(16, 3.8))
     for ax, (s, r) in zip(axs, combos):
@@ -227,9 +227,9 @@ def fig_sensitivity():
         piv = d.pivot(index="pv_MWp", columns="el_MW", values="LCOH ($/kg)")
         mask = d.pivot(index="pv_MWp", columns="el_MW", values="noncompliant")
         _heat(ax, piv, f"{SITES[s].name}, {'grid-backed' if r == 'grid_backed' else 'CI ≤ 3.38'}", mask=mask)
-        ax.set_xlabel("Electrolyser (MW)")
+        ax.set_xlabel("Electrolyzer (MW)")
         ax.set_ylabel("PV (MWp)")
-    fig.suptitle("LCOH ($/kg) vs PV and electrolyser size  (box = cheapest feasible design; * = >0.5 % demand unmet or CI cap missed)",
+    fig.suptitle("LCOH ($/kg) vs PV and electrolyzer size  (box = cheapest feasible design; * = >0.5 % demand unmet or CI cap missed)",
                  x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
     save(fig, "08_sensitivity_pv_el")

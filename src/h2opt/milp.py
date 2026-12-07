@@ -1,10 +1,10 @@
-"""Daily MILP for PV + battery + PEM electrolyser + H2 tank + grid backup (Pyomo / HiGHS).
+"""Daily MILP for PV + battery + PEM electrolyzer + H2 tank + grid backup (Pyomo / HiGHS).
 
 Time step: 1 h, horizon: one local day (t = 0..23).
 
 Decision variables (per hour t)
-  u_t, s_t in {0,1}, y_t in [0,1]   electrolyser on / hot-standby / cold start
-  p_t   >= 0  [MW]          electrolyser system power (stack + BoP)
+  u_t, s_t in {0,1}, y_t in [0,1]   electrolyzer on / hot-standby / cold start
+  p_t   >= 0  [MW]          electrolyzer system power (stack + BoP)
   h_t   >= 0  [kg/h]        H2 production
   pv_t  >= 0  [MW]          PV power used (rest is curtailed; no export)
   g_t   >= 0  [MW]          grid import

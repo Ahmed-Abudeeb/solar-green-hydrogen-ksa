@@ -59,7 +59,7 @@ PVGIS_PARAMS = dict(pvcalculation=1, peakpower=1, loss=14, trackingtype=1,
 # --------------------------------------------------------------------------
 @dataclass
 class Electrolyzer:
-    """PEM electrolyser system (stack + balance of plant)."""
+    """PEM electrolyzer system (stack + balance of plant)."""
     min_load: float = 0.10          # fraction of rated power. PEM: 0-10 % (IRENA 2020, Table 4.1; IEA GHR 2023)
     standby_power: float = 0.01     # fraction of rated kept hot in standby (assumption; keeps stack warm, no H2 out)
     ramp_rate: float = 0.50         # max change in load per hour, fraction of rated.
@@ -121,7 +121,7 @@ class Grid:
     tariff_per_MWh: float = 48.0    # SEC industrial tariff 0.18 SAR/kWh = 48 $/MWh (ECRA / SEC, since 2018)
     imbalance_mult: float = 1.5     # real-time deviation from day-ahead purchase priced at 1.5x (assumption)
     co2_kg_per_MWh: float = 560.0   # Saudi grid average (Ember / IEA 2023: ~0.55-0.57 kgCO2/kWh)
-    max_import_MW: float | None = None   # None = sized to electrolyser + battery
+    max_import_MW: float | None = None   # None = sized to electrolyzer + battery
     ci_cap_kg_per_kg: float | None = None  # optional carbon-intensity cap on grid use (kgCO2/kgH2).
     #   3.38 = EU low-carbon/RFNBO threshold (70 % below the 94 gCO2e/MJ fossil comparator,
     #   Delegated Reg. (EU) 2023/1185). Only scope-2 grid emissions are counted here.

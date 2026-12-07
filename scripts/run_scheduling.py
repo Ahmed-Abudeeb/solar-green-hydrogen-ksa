@@ -5,7 +5,7 @@ real-time re-dispatch with actual PV, then LCOH. 'perfect' = perfect foresight.
 
 Designs
   * reference : 120 MWp PV / 50 MW PEM / 10 MW-40 MWh battery / 8 t tank (grid-backed only)
-  * optimised : cheapest PV x electrolyser combination from run_sensitivity.py that meets
+  * optimised : cheapest PV x electrolyzer combination from run_sensitivity.py that meets
                 >= 99.5 % of demand (run that script first).
 
     python scripts/run_sensitivity.py && python scripts/run_scheduling.py

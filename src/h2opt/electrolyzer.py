@@ -1,4 +1,4 @@
-"""PEM electrolyser part-load efficiency, derived from a polarisation curve.
+"""PEM electrolyzer part-load efficiency, derived from a polarisation curve.
 
 Why not a constant efficiency? Two effects pull in opposite directions:
   * Stack: cell voltage rises with current density (activation + ohmic
@@ -7,7 +7,7 @@ Why not a constant efficiency? Two effects pull in opposite directions:
     load, so the *system* becomes LESS efficient near minimum load.
 The result is a concave H2-vs-power curve with a peak system efficiency at
 ~25-40 % load. A schedule optimiser that ignores this will mis-value part-load
-operation -- which is exactly what a solar-following electrolyser does.
+operation -- which is exactly what a solar-following electrolyzer does.
 
 Cell model (per cell, T = 70 C, 30 bar cathode):
     V(j) = E_rev + b * ln(j / j0) + R_ohm * j

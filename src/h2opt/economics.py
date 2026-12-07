@@ -33,16 +33,16 @@ def annual_kpis(hourly: pd.DataFrame, plant: Plant, A: Assumptions, n_days: int 
 
     capex = {
         "PV": plant.pv_MWp * 1000 * pv.capex_per_kW,
-        "Electrolyser": plant.el_MW * 1000 * el.capex_per_kW,
+        "Electrolyzer": plant.el_MW * 1000 * el.capex_per_kW,
         "Battery": plant.bat_MWh * 1000 * bat.capex_per_kWh + plant.bat_MW * 1000 * bat.capex_per_kW,
         "H2 tank": plant.tank_t * 1000 * tank.capex_per_kg,
     }
-    life = {"PV": pv.lifetime_yr, "Electrolyser": el.lifetime_yr, "Battery": bat.lifetime_yr,
+    life = {"PV": pv.lifetime_yr, "Electrolyzer": el.lifetime_yr, "Battery": bat.lifetime_yr,
             "H2 tank": tank.lifetime_yr}
     ann = {k: capex[k] * crf(r, life[k]) for k in capex}
     om = {
         "PV": plant.pv_MWp * 1000 * pv.fixed_om_per_kW_yr,
-        "Electrolyser": capex["Electrolyser"] * el.fixed_om_frac,
+        "Electrolyzer": capex["Electrolyzer"] * el.fixed_om_frac,
         "Battery": capex["Battery"] * bat.fixed_om_frac,
         "H2 tank": capex["H2 tank"] * tank.fixed_om_frac,
     }
@@ -51,13 +51,13 @@ def annual_kpis(hourly: pd.DataFrame, plant: Plant, A: Assumptions, n_days: int 
                  - tariff / mult * hourly.get("g_dn", 0).sum()) * scale
     on_hours = hourly["u"].sum() * scale
     starts = hourly["y"].sum() * scale
-    stack = el.stack_replacement_frac * capex["Electrolyser"] / el.stack_lifetime_h * on_hours
+    stack = el.stack_replacement_frac * capex["Electrolyzer"] / el.stack_lifetime_h * on_hours
     start_cost = el.cold_start_cost_per_MW * plant.el_MW * starts
     water = produced * el.water_L_per_kg / 1000 * el.water_cost_per_m3
 
     parts = {
         "PV capex": ann["PV"], "PV O&M": om["PV"],
-        "Electrolyser capex": ann["Electrolyser"], "Electrolyser O&M": om["Electrolyser"],
+        "Electrolyzer capex": ann["Electrolyzer"], "Electrolyzer O&M": om["Electrolyzer"],
         "Stack replacement": stack,
         "Battery capex+O&M": ann["Battery"] + om["Battery"],
         "H2 tank capex+O&M": ann["H2 tank"] + om["H2 tank"],
@@ -78,8 +78,8 @@ def annual_kpis(hourly: pd.DataFrame, plant: Plant, A: Assumptions, n_days: int 
         "Grid import (GWh/yr)": grid_MWh / 1000,
         "Grid share of electricity (%)": 100 * grid_MWh / max(grid_MWh + pv_used, 1e-9),
         "PV curtailment (%)": 100 * (1 - pv_used / max(pv_av, 1e-9)),
-        "Electrolyser capacity factor (%)": 100 * el_MWh / (plant.el_MW * 8760),
-        "Electrolyser operating hours (h/yr)": on_hours,
+        "Electrolyzer capacity factor (%)": 100 * el_MWh / (plant.el_MW * 8760),
+        "Electrolyzer operating hours (h/yr)": on_hours,
         "Cold starts (/yr)": starts,
         "Imbalance energy (GWh/yr)": (hourly.get("g_up", 0).sum() + hourly.get("g_dn", 0).sum()) * scale / 1000,
         "Specific energy (kWh/kg, system)": 1000 * el_MWh / max(produced, 1e-9),

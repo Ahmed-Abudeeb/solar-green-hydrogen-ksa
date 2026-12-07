@@ -47,7 +47,7 @@ def hourly(df, start, days):
 
 
 st.title("Solar Powered Green Hydrogen in Saudi Arabia")
-st.caption("PVGIS-SARAH3 hourly PV · day-ahead ML forecasting · PEM electrolyser MILP (Pyomo + HiGHS) · LCOH")
+st.caption("PVGIS-SARAH3 hourly PV · day-ahead ML forecasting · PEM electrolyzer MILP (Pyomo + HiGHS) · LCOH")
 
 site = st.sidebar.selectbox("Site", list(SITES), format_func=lambda k: SITES[k].name)
 regime = st.sidebar.radio("Grid regime", ["grid_backed", "low_carbon"],
@@ -92,7 +92,7 @@ with tab2:
                "because capex barely affects hourly dispatch).")
     c = st.columns(5)
     pv_cx = c[0].slider("PV capex ($/kW)", 300, 1000, int(A0.pv.capex_per_kW), 25)
-    el_cx = c[1].slider("Electrolyser capex ($/kW)", 400, 2500, int(A0.el.capex_per_kW), 50)
+    el_cx = c[1].slider("Electrolyzer capex ($/kW)", 400, 2500, int(A0.el.capex_per_kW), 50)
     bat_f = c[2].slider("Battery cost (× base)", 0.4, 1.6, 1.0, 0.05)
     grid_p = c[3].slider("Grid tariff ($/MWh)", 20, 120, int(A0.grid.tariff_per_MWh), 2)
     wacc = c[4].slider("WACC (%)", 3.0, 12.0, 100 * A0.fin.wacc, 0.5) / 100
@@ -102,8 +102,8 @@ with tab2:
         out = df.copy()
         k_pv, k_el = pv_cx / A0.pv.capex_per_kW, el_cx / A0.el.capex_per_kW
         out["LCOH PV capex ($/kg)"] *= k_pv * f_crf(A0.pv.lifetime_yr)
-        out["LCOH Electrolyser capex ($/kg)"] *= k_el * f_crf(A0.el.lifetime_yr)
-        out["LCOH Electrolyser O&M ($/kg)"] *= k_el
+        out["LCOH Electrolyzer capex ($/kg)"] *= k_el * f_crf(A0.el.lifetime_yr)
+        out["LCOH Electrolyzer O&M ($/kg)"] *= k_el
         out["LCOH Stack replacement ($/kg)"] *= k_el
         bat_capex_share = 1 / (1 + A0.bat.fixed_om_frac / crf(A0.fin.wacc, A0.bat.lifetime_yr))
         out["LCOH Battery capex+O&M ($/kg)"] *= bat_f * (bat_capex_share * f_crf(A0.bat.lifetime_yr) + (1 - bat_capex_share))
@@ -114,9 +114,9 @@ with tab2:
 
     sub = reprice(sens[(sens.site == site) & (sens.regime == regime)])
     pv_el = sub[sub.study == "pv_el"]
-    st.markdown("**LCOH ($/kg) vs PV and electrolyser size** (battery 40 MWh, tank 8 t)")
+    st.markdown("**LCOH ($/kg) vs PV and electrolyzer size** (battery 40 MWh, tank 8 t)")
     heat = alt.Chart(pv_el).mark_rect().encode(
-        x=alt.X("el_MW:O", title="Electrolyser (MW)"), y=alt.Y("pv_MWp:O", title="PV (MWp)", sort="descending"),
+        x=alt.X("el_MW:O", title="Electrolyzer (MW)"), y=alt.Y("pv_MWp:O", title="PV (MWp)", sort="descending"),
         color=alt.Color("LCOH ($/kg):Q", scale=alt.Scale(scheme="blues", reverse=True)),
         tooltip=["pv_MWp", "el_MW", alt.Tooltip("LCOH ($/kg):Q", format=".2f"),
                  alt.Tooltip("Grid share of electricity (%):Q", format=".1f"),
@@ -151,7 +151,7 @@ with tab3:
                "Costs are annualised from the simulated window.")
     c = st.columns(4)
     pv = c[0].number_input("PV (MWp)", 20.0, 400.0, 120.0, 10.0)
-    el = c[1].number_input("Electrolyser (MW)", 10.0, 200.0, 50.0, 5.0)
+    el = c[1].number_input("Electrolyzer (MW)", 10.0, 200.0, 50.0, 5.0)
     bat = c[2].number_input("Battery (MWh, 4-h)", 0.0, 400.0, 40.0, 10.0)
     tank = c[3].number_input("H₂ tank (t)", 0.5, 50.0, 8.0, 0.5)
     c = st.columns(4)
@@ -193,9 +193,9 @@ with tab3:
                                                         range=[COLORS[3], COLORS[2], COLORS[0]])),
             tooltip=["time:T", "source:N", alt.Tooltip("MW:Q", format=".1f")])
         load_line = alt.Chart(df).mark_line(color=COLORS[6], strokeWidth=2, interpolate="step-after").encode(
-            x="time:T", y=alt.Y("p:Q", title="Power (MW)"), tooltip=[alt.Tooltip("p:Q", title="Electrolyser MW", format=".1f")])
+            x="time:T", y=alt.Y("p:Q", title="Power (MW)"), tooltip=[alt.Tooltip("p:Q", title="Electrolyzer MW", format=".1f")])
         pv_line = alt.Chart(df).mark_line(color="#191919", strokeWidth=1).encode(x="time:T", y=alt.Y("pv_av:Q", title="Power (MW)"))
-        st.altair_chart((area + load_line + pv_line).properties(height=300, title="Power balance (black = PV available, violet = electrolyser)"),
+        st.altair_chart((area + load_line + pv_line).properties(height=300, title="Power balance (black = PV available, violet = electrolyzer)"),
                         use_container_width=True)
         tank_df = pd.DataFrame({"time": real.index, "Realised": real["L"] / 1000, "Day-ahead plan": plan["L"] / 1000}
                                ).melt("time", var_name="series", value_name="t H2")

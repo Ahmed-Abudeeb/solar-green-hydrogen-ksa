@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      # The tests cover the electrolyser model, the MILP and the economics, so the
+      # The tests cover the electrolyzer model, the MILP and the economics, so the
       # forecasting stack (torch, LightGBM) is not needed here.
       - run: pip install numpy pandas pyomo highspy pytest
       - run: pip install -e . --no-deps

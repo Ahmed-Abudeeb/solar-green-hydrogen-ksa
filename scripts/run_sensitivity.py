@@ -1,4 +1,4 @@
-"""Design sensitivity: PV size x electrolyser size, and battery x H2 tank size.
+"""Design sensitivity: PV size x electrolyzer size, and battery x H2 tank size.
 
 Runs the full test year with perfect foresight (design question, separated from the
 forecasting question) for each regime.
