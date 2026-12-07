@@ -46,7 +46,7 @@ def hourly(df, start, days):
     return pd.Series(sub.values.ravel(), index=pd.date_range(sub.index[0], periods=sub.size, freq="h"))
 
 
-st.title("Solar-powered green hydrogen in Saudi Arabia")
+st.title("Solar Powered Green Hydrogen in Saudi Arabia")
 st.caption("PVGIS-SARAH3 hourly PV · day-ahead ML forecasting · PEM electrolyser MILP (Pyomo + HiGHS) · LCOH")
 
 site = st.sidebar.selectbox("Site", list(SITES), format_func=lambda k: SITES[k].name)

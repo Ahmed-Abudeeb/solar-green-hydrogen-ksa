@@ -1,4 +1,4 @@
-# Solar-powered green hydrogen in Saudi Arabia: day-ahead forecasting + MILP scheduling
+# Solar Powered Green Hydrogen in Saudi Arabia: Day Ahead Forecasting and MILP Scheduling
 
 [![tests](https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
@@ -15,13 +15,31 @@ A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
 3. **Measures** what forecast error costs in levelised cost of hydrogen (LCOH) terms, and how PV,
    electrolyser and storage sizes and a carbon-intensity cap move the LCOH.
 
+**At a glance**
+
+* **Cheapest hydrogen:** 4.77 $/kg in NEOM and 5.00 $/kg in Riyadh with grid backup.
+* **Low carbon costs extra:** meeting the EU low carbon threshold raises that to 5.40 and 5.87 $/kg.
+* **Better forecasts help:** LightGBM cuts day ahead forecast error by 23 to 27 % versus persistence,
+  which keeps the plant within its carbon cap where simple forecasts break it.
+
 ![Dispatch week](results/figures/05_dispatch_week.png)
+*One week of real operation in Riyadh. The plant plans the day using the LightGBM forecast (dashed
+orange), then real sunshine (black) differs. The electrolyser (violet) runs on solar (yellow) and grid
+(blue). The bottom panel shows the extra grid power bought at a 1.5× price when the sun fell short.*
+
+**Contents:** [Key results](#key-results-test-year-2023) ·
+[How it works](#how-it-works) ·
+[Assumptions](#techno-economic-assumptions) ·
+[Quick start](#quick-start) ·
+[Repository layout](#repository-layout) ·
+[Limitations](#limitations-and-next-steps) ·
+[Glossary](#glossary)
 
 ---
 
 ## Key results (test year 2023)
 
-### Forecasting — daylight hours, issued 00:00 for the next day
+### Forecasting (daylight hours, issued at 00:00 for the next day)
 
 | Model | Riyadh RMSE (kW/kWp) | Riyadh skill vs persistence | NEOM RMSE (kW/kWp) | NEOM skill vs persistence |
 |---|---|---|---|---|
@@ -39,9 +57,9 @@ A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
 | NEOM | grid-backed | 80 MWp / 35 MW | **4.77** | 28 % | 9.3 | 66 % |
 | NEOM | low-carbon (CI ≤ 3.38) | 120 MWp / 45 MW | **5.40** | 10 % | 3.3 | 52 % |
 
-### Cost of forecast error — LCOH increase vs perfect foresight ($/kg), same design
+### Cost of forecast error: LCOH increase vs perfect foresight ($/kg), same design
 
-| Site / regime | Persistence | Smart pers. | LSTM | LightGBM | Imbalance energy, persistence → LightGBM |
+| Site / regime | Persistence | Smart persistence | LSTM | LightGBM | Imbalance energy, persistence → LightGBM |
 |---|---|---|---|---|---|
 | Riyadh, grid-backed | +0.086 | +0.122 | +0.087 | **+0.082** | 14.6 → 12.8 GWh/yr (−13 %) |
 | Riyadh, low-carbon | +0.117 | +0.130 | +0.109 | **+0.103** | 17.3 → 14.9 GWh/yr (−14 %) |
@@ -58,12 +76,12 @@ A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
   the range of unabated SMR (~9–12). Meeting the EU low-carbon threshold (3.38 kgCO₂/kg) costs
   **+0.63 $/kg in NEOM and +0.87 $/kg in Riyadh**. The money goes on more PV and electrolyser,
   not on storage.
-* **Forecast quality is worth 1–2 % of LCOH.** A perfect day-ahead forecast is worth
-  0.04–0.12 $/kg (1–2 % of LCOH). LightGBM recovers 5–20 % of that gap over persistence and cuts
-  imbalance energy by 13–27 %. Under the carbon cap the effect matters more than the dollars
-  suggest. With persistence or smart-persistence forecasts, imbalance purchases push the annual
-  intensity to 3.383–3.482, just over the cap. With LightGBM it stays compliant (3.28 Riyadh,
-  3.37 NEOM).
+* **Forecast quality is worth about 1–2 % of LCOH.** Imperfect forecasts add 0.04–0.12 $/kg
+  compared with knowing tomorrow's sunshine exactly. LightGBM makes that penalty 5–20 % smaller
+  than persistence does, and cuts imbalance energy by 13–27 %. Under the carbon cap the effect
+  matters more than the dollars suggest. With persistence or smart persistence forecasts, the extra
+  grid purchases push the annual intensity to 3.383–3.482, just over the cap. With LightGBM
+  (3.28 Riyadh, 3.37 NEOM) and the LSTM (3.31, 3.38) the plant stays compliant.
 * **Storage:** an ~8 t tank (about 19 h of demand) is the sweet spot. Below 4 t, demand is missed
   or grid use explodes; above 16 t, the extra capex is not repaid. The 4-h battery does **not** pay
   for itself with a grid backup (Riyadh: 5.43 $/kg with no battery vs 5.73 with 40 MWh). It only
@@ -78,11 +96,19 @@ A PV-electrolyser-storage plant in **Riyadh** and **NEOM (Oxagon)** has to deliv
 | | |
 |---|---|
 | ![](results/figures/01_solar_resource.png) | ![](results/figures/02_electrolyser_curve.png) |
+| **Solar resource:** average monthly PV yield 2016–2023; the band spans the best and worst year. NEOM produces more, especially in spring. | **Electrolyser model:** cell voltage vs current (left) and energy per kg of H₂ across the load range with the 3 segment approximation used in the optimiser (right). |
 | ![](results/figures/03_forecast_examples.png) | ![](results/figures/04_forecast_rmse.png) |
+| **Forecast examples:** the week with the largest persistence error at each site. The ML models follow the expected shape but cannot predict sudden dust or cloud dips. | **Forecast accuracy:** error of each model at each site on the 2023 test year. |
 | ![](results/figures/06_forecast_value.png) | ![](results/figures/07_lcoh_breakdown.png) |
+| **Cost of forecast error:** how much each forecast adds to the hydrogen cost. | **Cost breakdown:** where each dollar per kg goes, for the optimised designs. |
 
 ![PV x electrolyser sensitivity](results/figures/08_sensitivity_pv_el.png)
+*Hydrogen cost for every PV and electrolyser size. The orange box is the cheapest design that meets
+demand (and, in the low carbon panels, the carbon cap); * marks designs that fail.*
+
 ![Storage sensitivity](results/figures/09_sensitivity_storage.png)
+*Hydrogen cost for every battery and tank size, Riyadh. An 8 t tank is best; the battery only pays
+off under the carbon cap.*
 
 ### Streamlit app
 
@@ -102,7 +128,7 @@ PVGIS hourly PV (2016-2023)  ──►  Day-ahead forecasters  ──►  Two-st
                                    LightGBM / LSTM               RT: re-dispatch with actual PV           PV, PEM, storage
 ```
 
-### 1 · Data — PVGIS, not synthetic
+### 1 · Data: real PVGIS satellite data, not synthetic
 * EU JRC **PVGIS v5.3** `seriescalc` API (free, no key). Radiation database **PVGIS-SARAH3**
   (satellite), meteorology from ERA5. 1 kWp single-axis N-S tracker with 14 % system losses;
   results scale linearly to plant size.
@@ -110,7 +136,7 @@ PVGIS hourly PV (2016-2023)  ──►  Day-ahead forecasters  ──►  Two-st
 * Raw data is **not committed**. `python scripts/download_data.py` fetches about 20 MB (see
   [data/README.md](data/README.md)).
 
-### 2 · Forecasting — honest day-ahead set-up
+### 2 · Forecasting: an honest day ahead set-up
 * The forecast is issued at 00:00 for the next 24 h. It uses only data up to the end of the
   previous day, plus deterministic quantities (sun position, empirical clear-sky envelope,
   calendar).
@@ -214,6 +240,8 @@ All values live in [`src/h2opt/config.py`](src/h2opt/config.py). 2023 USD, 1 USD
 Requires Python 3.10 or newer (developed on 3.13).
 
 ```bash
+git clone https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa
+cd solar-green-hydrogen-ksa
 pip install -r requirements.txt      # CPU torch: --extra-index-url https://download.pytorch.org/whl/cpu
 pip install -e .                     # installs the h2opt package from src/
 
@@ -225,6 +253,7 @@ python run_scheduling.py             # ~40 min  -> scheduling_forecast_compariso
 python make_figures.py               # -> results/figures
 cd ..
 streamlit run app/streamlit_app.py
+jupyter notebook notebooks/          # step-by-step walkthrough of the method
 pytest -q                            # 9 tests: electrolyser curve, MILP balances/ramps/banking, CRF
 ```
 
@@ -275,6 +304,31 @@ hourly dispatch files are not committed.
   here.
 * **Degradation** is a cost per operating hour and per cold start, not an efficiency drift over
   the stack life.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| PV | Photovoltaic (solar panels). MWp = peak megawatts of panels |
+| PEM | Proton exchange membrane electrolyser, which splits water into H₂ using electricity |
+| LCOH | Levelised cost of hydrogen: all lifetime costs divided by all hydrogen produced, in $/kg |
+| CI | Carbon intensity: kg of CO₂ emitted per kg of H₂ (here from grid electricity only) |
+| SMR | Steam methane reforming, the usual way of making hydrogen from natural gas |
+| MILP | Mixed integer linear program: an optimisation with on/off decisions and linear equations |
+| Day ahead / real time | The plan made the evening before with a forecast, and the adjustment made on the day |
+| Imbalance energy | Grid power bought or left unused because real sunshine differed from the forecast |
+| Persistence | Baseline forecast: tomorrow will look like today |
+| NWP | Numerical weather prediction, the physics based weather forecasts from ECMWF or GFS |
+| CAPEX / O&M | Upfront investment / yearly operation and maintenance cost |
+| WACC / CRF | Cost of capital / factor that turns an investment into an equal yearly payment |
+| BoP | Balance of plant: pumps, cooling, power electronics around the electrolyser stack |
+| RFNBO | EU label for renewable fuels of non biological origin, such as green hydrogen |
+
+## Author
+
+**Ahmed Abudeeb**, chemical engineer (M.S.) with a background in renewable energy, hydrogen and
+fuel cells. Questions and suggestions are welcome through
+[GitHub issues](https://github.com/Ahmed-Abudeeb/solar-green-hydrogen-ksa/issues).
 
 ## License
 
